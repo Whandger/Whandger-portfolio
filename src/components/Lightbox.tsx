@@ -6,7 +6,7 @@ export interface LightboxItem {
   src: string
   title: string
   caption: string
-  kind: 'animated' | 'screenshot'
+  kind: 'animated' | 'screenshot' | 'concept'
   tag: string
 }
 
@@ -21,6 +21,7 @@ interface LightboxProps {
     next: string
     animatedBadge: string
     screenshotBadge: string
+    conceptBadge: string
   }
 }
 
@@ -126,7 +127,9 @@ export function Lightbox({
               {current.kind === 'animated' && <Sparkles size={12} />}
               {current.kind === 'animated'
                 ? labels.animatedBadge
-                : labels.screenshotBadge}
+                : current.kind === 'concept'
+                  ? labels.conceptBadge
+                  : labels.screenshotBadge}
             </span>
             <span
               style={{

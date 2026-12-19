@@ -9,8 +9,10 @@ import abyssalSamuraiImg from '../assets/media/rune-legacy/abyssal-samurai.webp'
 import bookPageImg from '../assets/media/rune-legacy/book-page.webp'
 import craftingHudImg from '../assets/media/rune-legacy/crafting-hud.webp'
 import crimsonColossusImg from '../assets/media/rune-legacy/crimson-colossus.webp'
+import grimoireSummonsImg from '../assets/media/rune-legacy/grimoire-summons.webp'
 import infusionAltarImg from '../assets/media/rune-legacy/infusion-altar.webp'
 import modIconImg from '../assets/media/rune-legacy/mod-icon.webp'
+import seraphimSanctuaryImg from '../assets/media/rune-legacy/seraphim-sanctuary.webp'
 import skillHudImg from '../assets/media/rune-legacy/skill-hud.webp'
 import transcendentSwordImg from '../assets/media/rune-legacy/transcendent-sword.webp'
 
@@ -172,6 +174,7 @@ export interface PortfolioContent {
     openFullscreen: string
     animatedBadge: string
     screenshotBadge: string
+    conceptBadge: string
     stats: Array<{ id: string; value: number; prefix?: string; suffix?: string; label: string }>
     chapters: RuneLegacyChapter[]
     media: LightboxItem[]
@@ -245,12 +248,37 @@ export interface PortfolioContent {
     next: string
     animatedBadge: string
     screenshotBadge: string
+    conceptBadge: string
   }
 }
 
 const buildRuneLegacyMedia = (locale: Locale): LightboxItem[] => {
   const pt = locale === 'pt'
   return [
+    {
+      id: 'seraphim-sanctuary',
+      src: seraphimSanctuaryImg,
+      kind: 'concept',
+      tag: pt ? 'Aetherial Sanctuary' : 'Aetherial Sanctuary',
+      title: pt
+        ? 'Celestial Seraphim & Ilhas Voadoras (Arena 150×150)'
+        : 'Celestial Seraphim & Floating Sky Islands (150×150 Arena)',
+      caption: pt
+        ? 'Arquipélago celeste com 13 ilhas flutuantes, 7 pontes e Coliseu Celestial: ao invocar o chefe Ophanim (32 blocos de envergadura, 6 asas, 3 anéis e 8 olhos), uma arena aérea procedural 150×150×60 se ergue em Y = 250.'
+        : 'Sky archipelago of 13 floating islands, 7 bridges, and a Celestial Colosseum: summoning the 32-block Ophanim boss (6 wings, 3 rings, 8 weakpoint eyes) constructs a dedicated 150×150×60 Refractor sky arena at Y = 250.',
+    },
+    {
+      id: 'grimoire-summons',
+      src: grimoireSummonsImg,
+      kind: 'concept',
+      tag: pt ? 'Grimório & Summoning' : 'Grimoire & Summoning',
+      title: pt
+        ? 'Grimório 3D de Magias & Extração de Sombras'
+        : '3D Spell Grimoire & Shadow Extraction Summoning',
+      caption: pt
+        ? 'Profissão Summoning (Lv. 1–99) com extração de sombras em 3 tentativas, Shadow Grimoire 3D rotacionável, 5 estilos, Spell Grimoire animado na mão com 2 encaixes de runa (Carmesim e Angelical) e a 4ª escola Summoner.'
+        : 'Level 1–99 Summoning profession with 3-attempt shadow extraction, rotatable 3D Shadow Grimoire, 5 visual styles, animated main-hand Spell Grimoire with Crimson & Angelic rune sockets, and the 4th Summoner school.',
+    },
     {
       id: 'abyssal-castle',
       src: abyssalCastleImg,
@@ -265,11 +293,11 @@ const buildRuneLegacyMedia = (locale: Locale): LightboxItem[] => {
       id: 'big-scale-magic',
       src: './media/rune-legacy/big-scale-magic.webp',
       kind: 'animated',
-      tag: pt ? 'Artes Divinas' : 'Divine Arts',
+      tag: pt ? 'Artes Arcanas' : 'Arcane Arts',
       title: pt ? 'Magia Procedural 3D em Grande Escala' : 'Large-Scale 3D Procedural Magic',
       caption: pt
-        ? '35 magias divididas em 3 disciplinas (Divine, Unholy e Elementalist), com geometria 3D procedural, iluminação dinâmica no mundo e impactos sincronizados.'
-        : '35 spells across 3 disciplines (Divine, Unholy & Elementalist) with procedural 3D VFX geometry, dynamic world lighting, and synchronized server-client hits.',
+        ? '40 magias divididas em 4 disciplinas (Divine, Unholy, Elementalist e Summoner), conjuradas pelo Grimório 3D com geometria procedural e iluminação dinâmica.'
+        : '40 spells across 4 disciplines (Divine, Unholy, Elementalist & Summoner), cast via the 3D Spell Grimoire with procedural geometry and dynamic world lighting.',
     },
     {
       id: 'abyssal-castle-in',
@@ -575,97 +603,115 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       eyebrow: 'Projeto Emblema · CurseForge & GitHub',
       title: 'Rune Legacy —',
       accent: 'Um RPG Completo em Java.',
-      lead: 'Meu projeto autoral de maior escala: um mod RPG completo para Minecraft Fabric (v1.3.2 · Minecraft 26.3) publicado no CurseForge. Une 15 profissões até o nível 99, combate ativo com Perfect Parry e Katana animada em 11 clips, 35 magias procedurais em 3D, minigames em tempo real de Infusão Rúnica e Pesca, sistema de 7 raridades até Transcendent e uma expansão subterrânea inteira — O Abismo — com 3 chefes lendários e mais de 119 estruturas procedurais.',
+      lead: 'Meu projeto autoral de maior escala: um mod RPG completo para Minecraft Fabric (v1.3.2 · Minecraft 26.3) publicado no CurseForge. Do subsolo profundo do Abismo (Y = -255) às 13 ilhas voadoras do Aetherial Sanctuary acima das nuvens, reúne 4 chefes lendários — incluindo o colossal Celestial Seraphim (32 blocos de envergadura) em arena aérea própria 150×150 — profissão Summoning com extração de sombras, Grimório 3D na mão, 40 magias em 4 escolas, combate com Perfect Parry e Katana, World Danger, Loot Bags, Culinária em frigideira e 40 conquistas próprias.',
       versionTag: 'v1.3.2 · Fabric 26.3 · Client & Server · Apache 2.0',
       curseforgeCta: 'Ver no CurseForge',
       githubCta: 'Código-Fonte no GitHub',
-      galleryHeading: 'Galeria Real do Mod — Imagens & Animações em Jogo',
+      galleryHeading: 'Vitrine Visual — Screenshots, Animações & Artes dos Novos Sistemas',
       gallerySub:
-        'Capturas e animações reais extraídas diretamente do CurseForge e do repositório oficial. Clique em qualquer item para inspecionar em tela cheia.',
+        'Capturas e animações reais extraídas do CurseForge e do GitHub, além de artes conceituais dos updates mais recentes (Aetherial Sanctuary, Celestial Seraphim e Grimório/Summoning). Clique em qualquer item para ampliar.',
       filterAll: 'Tudo',
       filterAnimated: 'Animações (GIF/WebP)',
-      filterScreens: 'Screenshots',
+      filterScreens: 'Screenshots & Artes',
       showAllGallery: 'Ver toda a galeria',
       showLessGallery: 'Recolher galeria',
       openFullscreen: 'Ampliar em tela cheia',
       animatedBadge: 'Animação',
       screenshotBadge: 'Screenshot',
+      conceptBadge: 'Arte Conceitual',
       stats: [
         { id: 'downloads', value: 688, suffix: '+', label: 'Downloads no CurseForge' },
+        { id: 'bosses', value: 4, label: 'Chefes Lendários 3D' },
+        { id: 'spells', value: 40, label: 'Magias 3D · 4 Escolas' },
         { id: 'skills', value: 15, label: 'Skills RPG (até Lv. 99)' },
-        { id: 'spells', value: 35, suffix: '+', label: 'Magias 3D Procedurais' },
-        { id: 'structures', value: 119, suffix: '+', label: 'Estruturas no Abismo' },
-        { id: 'bosses', value: 3, label: 'Chefes Lendários 3D' },
-        { id: 'languages', value: 6, label: 'Idiomas Suportados' },
+        { id: 'islands', value: 13, label: 'Ilhas Voadoras + Abismo' },
+        { id: 'advancements', value: 40, label: 'Conquistas · 6 Idiomas' },
       ],
       chapters: [
         {
-          id: 'abyss',
+          id: 'aetherial-seraphim',
           index: 'I',
-          tab: 'O Abismo & Chefes',
-          title: 'Uma Expansão Subterrânea Completa abaixo do Overworld',
-          subtitle: 'Y = -80 até Y = -255 · 119+ Estruturas · 3 Chefes com Modelos 3D Próprios',
+          tab: 'Ilhas Voadoras & Seraphim',
+          title: 'Aetherial Sanctuary & Celestial Seraphim — Chefe Colossal em Arena Própria',
+          subtitle: '13 Ilhas Flutuantes · 7 Pontes · Arena Aérea 150×150×60 em Y = 250 · Chefe 32×24 Blocos',
           description:
-            'O Abismo estende a geração vertical do Overworld até Y = -256 sem exigir outra dimensão. Abriga o monumental Castelo Abissal com restauração mágica de estruturas, um reino em ruínas com 7 estilos arquitetônicos, cavernas de Cristais Carmesim com suporte a ColorLight, o livro ilustrado Crônicas de Vhal’Kareth e três confrontos épicos.',
+            'Acima das nuvens nasce um arquipélago celestial determinístico com Coliseu monumental, florestas douradas de cerejeira, Lagoa Prismática, Harpias e 4 Elemental Wisps. No topo do templo, o Seraphim Altar ergue em tempo real uma arena fechada de Refractor (150×150×60 blocos) para enfrentar o Celestial Seraphim — um Ophanim gigante com 6 asas, 3 anéis concêntricos rotativos, 8 olhos como pontos fracos multi-hitbox e 15 estados de combate.',
           highlights: [
-            'Rei Caído Abissal: encontro em 3 fases, levitação, anéis arcanos e VFX adaptativos ao FPS',
-            'Samurai Abissal: desperta da carapaça de pedra revelando armadura dourada e técnica Lankai',
-            'Colosso Carmesim: chefe quadrúpede articulado com 5 ataques exclusivos e drop da Crimson Rune',
-            'Compatibilidade arquitetada com Tectonic, Terralith e proteção contra interseção de estruturas',
+            'Celestial Seraphim (32 blocos de envergadura × 24 de altura): 3 fases travadas por HP, ataque Final Light (12% HP) com sigilos de abrigo e cinemática de morte em 4 estágios',
+            'Arena Aérea Dinâmica (SeraphimArenaManager): teleporta jogadores para Y = 250, bloqueia quebra/colocação de blocos durante a luta e desmonta a arena com Queda Lenta ao vencer',
+            'Seraphic Blade (cortes de luz 3D dourados + ColorLight) e Seraphic Angel Wings (Elytra angelical com super-boost 2,35× sem foguetes e decolagem vertical)',
+            'Angelic Runestone (drop das Harpias): desbloqueia Holy Convergence e Spears of Light e amplifica dano de magias Divinas em +25%',
+          ],
+          featuredMediaId: 'seraphim-sanctuary',
+          secondaryMediaIds: ['big-scale-magic', 'skill-hud', 'infusion-altar'],
+        },
+        {
+          id: 'grimoire-summoning',
+          index: 'II',
+          tab: 'Grimório & Summoning',
+          title: 'Extração de Sombras, Grimório 3D & Escola Summoner',
+          subtitle: 'Profissão Summoning (Lv. 1–99) · Grimório Animado na Mão · World Danger 0–100%',
+          description:
+            'Summoning substitui Alchemy como profissão completa até o nível 99: criaturas derrotadas deixam Shadow Auras para um ritual de extração em até 3 tentativas no servidor, formando sua coleção no Shadow Grimoire (tecla G) com preview 3D rotacionável em círculo mágico. Já o Spell Grimoire é segurado na mão principal com virada de páginas animada pela rodinha do mouse e dois encaixes para as runas Carmesim e Angelical.',
+          highlights: [
+            'Extração de Sombras & Shadow Grimoire (G): ranks 1–10 absorvendo duplicatas, 5 estilos visuais (Void, Spectral, Crimson, Galactic, Astral), Shadow Staff e sombras aquáticas com hidratação na HUD',
+            'Spell Grimoire 3D + 4ª Escola Summoner: folheie as 8 magias equipadas na mão principal, encaixe Runas Carmesim e Angelical e conjure Shadow Legion e Shadow Mend',
+            'World Danger (0–100%): HUD evolutiva de caveira até coroa que escala nível, raridade e poderes naturais de mobs selvagens com barras de vida em linha de visão',
+            'Loot Bags por raridade com abertura animada acima da mira, efeitos visuais por raridade e novo atributo Magic Defense em armaduras',
+          ],
+          featuredMediaId: 'grimoire-summons',
+          secondaryMediaIds: ['enchant-effects', 'crafting-hud', 'big-scale-magic'],
+        },
+        {
+          id: 'abyss',
+          index: 'III',
+          tab: 'O Abismo & 3 Chefes',
+          title: 'Expansão Subterrânea Completa Abaixo do Overworld',
+          subtitle: 'Y = -80 até Y = -255 · 119+ Estruturas · 3 Chefes Abissais & 3 Predadores',
+          description:
+            'O Abismo estende o Overworld até Y = -256 sem precisar de outra dimensão. Abriga o Castelo Abissal com restauração mágica de estruturas, um reino em ruínas com 7 estilos arquitetônicos, Cavernas de Cristais Carmesim (com ColorLight), as Crônicas de Vhal’Kareth, três chefes subterrâneos e três predadores abissais (Crimson Mimic, The Watcher e The Burrower).',
+          highlights: [
+            'Rei Caído Abissal: encontro em 3 fases no salão do trono com levitação, anéis arcanos e VFX adaptativos ao FPS',
+            'Samurai Abissal: desperta da carapaça petrificada revelando armadura dourada emissiva e a Katana do Último Juramento',
+            'Colosso Carmesim: chefe quadrúpede articulado com 5 ataques exclusivos e drop garantido da Crimson Rune',
+            'Predadores do Abismo: Arco Abissal com Crimson Blight, Crystal Ender Pearl de teleporte direto e Carne de Burrower para Culinária',
           ],
           featuredMediaId: 'abyssal-castle',
           secondaryMediaIds: ['abyssal-castle-in', 'abyssal-samurai', 'crimson-colossus', 'abyssal-king', 'book-page'],
         },
         {
           id: 'combat-magic',
-          index: 'II',
-          tab: 'Magia, Parry & Katana',
-          title: 'Combate Ativo, 35 Magias Procedurais e Katana com Rig Próprio',
-          subtitle: '3 Disciplinas Arcanas · Rig de 11 Animações · Janela de Parry de 22 Ticks',
+          index: 'IV',
+          tab: 'Magia 3D, Parry & Katana',
+          title: 'Combate Ativo, 40 Magias Procedurais e Katana com Rig de 11 Clips',
+          subtitle: '4 Disciplinas Arcanas · Rig Compartilhado 1ª/3ª Pessoa · Parry de 22 Ticks',
           description:
-            'Cada habilidade foi desenhada para entregar impacto tátil. As 35 magias de Prayer (Divine, Unholy e Elementalist) são renderizadas proceduralmente em 3D sem spritesheets, com iluminação dinâmica temporária no terreno. Já o combate físico ganha Perfect Parry com reflexão de projéteis e a Katana do Último Juramento com combo encadeado e finalizador de 6 cortes.',
+            'Cada habilidade foi projetada para oferecer resposta tátil real. As 40 magias de Prayer e Summoner são renderizadas proceduralmente em 3D sem spritesheets, com iluminação dinâmica temporária no terreno. No combate corpo a corpo, Perfect Parry atordoa e reflete projéteis enquanto a Katana do Último Juramento executa combos encadeados e finalizador de 6 cortes.',
           highlights: [
-            'Magias 3D procedurais sincronizadas entre servidor e cliente, com camera shake e luz dinâmica',
-            'Katana do Último Juramento: rig compartilhado 1ª/3ª pessoa com 11 clips e Corte do Último Juramento',
-            'Defesa ativa: escudo instantâneo (120°), stun em inimigos e reflexão de flechas e bolas de fogo',
-            'Agilidade escalável até Lv. 99 com Double Jump (2×) e Dash direcional (2,86× com proteção)',
+            '40 magias 3D procedurais (Divine, Unholy, Elementalist e Summoner) sincronizadas entre servidor e cliente com camera shake e luz dinâmica',
+            'Katana do Último Juramento: rig de 11 clips com saque, combo encadeado de 3 golpes e Corte do Último Juramento (6 cortes)',
+            'Perfect Parry: ativação instantânea de escudo (120°), stun em inimigos e reflexão de flechas, tridentes e bolas de fogo',
+            'Agilidade até Lv. 99 com Double Jump (2×) e Dash direcional (2,86× com janela de invulnerabilidade)',
           ],
           featuredMediaId: 'big-scale-magic',
           secondaryMediaIds: ['parry-arrow', 'katana-draw', 'dash'],
         },
         {
-          id: 'minigames',
-          index: 'III',
-          tab: 'Infusão Rúnica & Pesca',
-          title: 'Minigames Interativos em Tempo Real no Lugar do RNG',
-          subtitle: 'Infusão Rúnica · 6 Glint Styles · Ecossistema Aquático com 16+ Espécies',
+          id: 'crafting-minigames',
+          index: 'V',
+          tab: 'Infusão, Pesca, Culinária & Altar',
+          title: 'Minigames Interativos, Culinária, 7 Raridades & 40 Conquistas',
+          subtitle: 'Infusão Rúnica · Frigideira & Espátula · Altar Celestial · Aba de Conquistas',
           description:
-            'Substituí sistemas passivos do jogo base por mecânicas realmente jogáveis. Encantar exige estabilizar rachaduras de energia rúnica em tempo real (com notas até Perfect e bônus de nível); pescar envolve peixes reais no mundo com peso, tamanho individual, direção de puxada, fadiga e tensão de linha.',
+            'Sistemas passivos foram trocados por mecânicas interativas: minigame de Infusão Rúnica com 6 Glint Styles, pesca com peixes reais de peso/tamanho individuais e tensão de linha, culinária completa com Frigideira e Espátula (pontos de cocção e Food Pouch), forja em 7 raridades até Transcendent no Altar Celestial e uma aba própria de 40 conquistas em 6 idiomas.',
           highlights: [
-            'Infusão Rúnica: até 4 encantamentos simultâneos sem custo de XP/Lápis, usando Runas mineradas',
-            '6 Glint Styles cosméticos (Arcane, Inferno, Frost, Storm, Divine com asas douradas e Shadow)',
-            'Pesca em 5 estágios com 16+ espécies (até Tubarão-Branco e Tubarão-Baleia) + baleias e orcas',
-            'Escavação de areia com 10 ranks e 28 tesouros, Vein Mining e derrubada animada de árvores',
+            'Infusão Rúnica & 6 Glint Styles (Arcane, Inferno, Frost, Storm, Divine com asas douradas e Shadow)',
+            'Pesca em 5 estágios com 16+ espécies (até Tubarão-Branco e Tubarão-Baleia) + baleias e orcas + Culinária em Frigideira com Perfect Flip',
+            '7 raridades até Transcendent, Altar Celestial (Ascensão, Reforja e Aprimoramento) e Ore Grinder automatizável',
+            'Aba dedicada de 40 Conquistas Rune Legacy (9 ramos de progressão) e HUD K em obsidiana e dourado em 6 idiomas',
           ],
           featuredMediaId: 'enchant-minigame',
-          secondaryMediaIds: ['enchant-effects', 'fish-minigame'],
-        },
-        {
-          id: 'progression',
-          index: 'IV',
-          tab: '15 Skills & Transcendência',
-          title: 'Progressão até o Nível 99, Raridades e Altar Celestial',
-          subtitle: '7 Níveis de Raridade · Habilidades Assinatura · HUD Dourada em 6 Idiomas',
-          description:
-            'Toda jornada culmina em recompensas memoráveis. Cada item forjado rola entre 7 raridades (de Common a Transcendent) com atributos aleatórios, destaque dourado para Max Rolls e poderes lendários como voo (Celestial Wings), visão através de paredes (Oracle’s Vision) e toque de Midas.',
-          highlights: [
-            'Altar Celestial com rituais em 3 modos: Ascensão/Reforja, Reciclagem de Essências e Aprimoramento',
-            'Tela completa de revelação de equipamentos forjados + assinatura do artesão e rank no item',
-            'Ore Grinder automatizável com funis e renderização física da moagem de equipamentos',
-            'Interface K redesenhada em obsidiana e dourado + títulos de profissão em 6 idiomas (PT-BR, EN, ES, FR, AR)',
-          ],
-          featuredMediaId: 'skill-hud',
-          secondaryMediaIds: ['crafting-hud', 'infusion-altar', 'transcendent-sword'],
+          secondaryMediaIds: ['fish-minigame', 'crafting-hud', 'infusion-altar', 'transcendent-sword'],
         },
       ],
       media: buildRuneLegacyMedia('pt'),
@@ -980,6 +1026,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       next: 'Próxima mídia',
       animatedBadge: 'Animação',
       screenshotBadge: 'Screenshot',
+      conceptBadge: 'Arte Conceitual',
     },
   },
   en: {
@@ -1122,97 +1169,115 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       eyebrow: 'Flagship Work · CurseForge & GitHub',
       title: 'Rune Legacy —',
       accent: 'A Complete Java RPG Engine.',
-      lead: 'My largest independent engineering showcase: a full-featured Minecraft Fabric RPG mod (v1.3.2 · Minecraft 26.3) published on CurseForge. It combines 15 skills scaling to level 99, active Perfect Parry combat and an 11-clip animated Katana, 35 procedural 3D spells, interactive Rune Infusion and Fishing minigames, 7 rarity tiers up to Transcendent, and a monumental underground endgame — The Abyss — featuring 3 custom 3D bosses and 119+ procedural structures.',
+      lead: 'My largest independent engineering showcase: a full-featured Minecraft Fabric RPG mod (v1.3.2 · Minecraft 26.3) published on CurseForge. Spanning from The Abyss deep underground (Y = -255) up to the 13 floating sky islands of Aetherial Sanctuary, it features 4 legendary 3D bosses — including the colossal 32-block Celestial Seraphim in its own procedural 150×150 sky arena — a full Summoning profession with Shadow Extraction, an animated 3D Spell Grimoire, 40 procedural spells across 4 schools, active Parry & Katana combat, World Danger, Loot Bags, Frying Pan Cooking, and 40 custom advancements.',
       versionTag: 'v1.3.2 · Fabric 26.3 · Client & Server · Apache 2.0',
       curseforgeCta: 'View on CurseForge',
       githubCta: 'Source on GitHub',
-      galleryHeading: 'Live Mod Showcase — Real In-Game Screenshots & Animations',
+      galleryHeading: 'Visual Showcase — Screenshots, Animations & Latest Systems Art',
       gallerySub:
-        'Authentic screenshots and animated clips directly from CurseForge and the GitHub repository. Tap any frame to inspect fullscreen.',
+        'Authentic screenshots and animated clips from CurseForge and GitHub, paired with concept art for the latest expansions (Aetherial Sanctuary, Celestial Seraphim, and Grimoire/Summoning). Tap any item to inspect fullscreen.',
       filterAll: 'All Media',
       filterAnimated: 'Animations (GIF/WebP)',
-      filterScreens: 'Screenshots',
+      filterScreens: 'Screenshots & Art',
       showAllGallery: 'View full gallery',
       showLessGallery: 'Show fewer items',
       openFullscreen: 'Inspect fullscreen',
       animatedBadge: 'Animated',
       screenshotBadge: 'Screenshot',
+      conceptBadge: 'Concept Art',
       stats: [
         { id: 'downloads', value: 688, suffix: '+', label: 'CurseForge Downloads' },
+        { id: 'bosses', value: 4, label: 'Legendary 3D Bosses' },
+        { id: 'spells', value: 40, label: '3D Spells · 4 Schools' },
         { id: 'skills', value: 15, label: 'RPG Skills (to Lv. 99)' },
-        { id: 'spells', value: 35, suffix: '+', label: 'Procedural 3D Spells' },
-        { id: 'structures', value: 119, suffix: '+', label: 'Abyss Structures' },
-        { id: 'bosses', value: 3, label: 'Custom 3D Bosses' },
-        { id: 'languages', value: 6, label: 'Supported Languages' },
+        { id: 'islands', value: 13, label: 'Sky Islands + Abyss' },
+        { id: 'advancements', value: 40, label: 'Advancements · 6 Languages' },
       ],
       chapters: [
         {
-          id: 'abyss',
+          id: 'aetherial-seraphim',
           index: 'I',
-          tab: 'The Abyss & Bosses',
-          title: 'A Monumental Subterranean Endgame Beneath the Overworld',
-          subtitle: 'Y = -80 to Y = -255 · 119+ Structures · 3 Custom 3D Boss Encounters',
+          tab: 'Sky Islands & Seraphim',
+          title: 'Aetherial Sanctuary & Celestial Seraphim — Colossal Sky Boss & Arena',
+          subtitle: '13 Floating Islands · 7 Bridges · 150×150×60 Sky Arena at Y = 250 · 32×24-Block Boss',
           description:
-            'The Abyss extends Overworld generation down to Y = -256 seamlessly without a separate dimension. It features the multi-level Abyssal Castle with magical structural restoration, a procedurally ruined kingdom across 7 architectural styles, Crimson Crystal Caverns with ColorLight integration, the illustrated Abyss Lore Chronicle, and three signature bosses.',
+            'High above the clouds sits a deterministic celestial archipelago featuring a monumental Colosseum, golden cherry forests, a Prismatic Lagoon, Aetherial Harpies, and 4 Elemental Wisps. Activating the Seraphim Altar constructs a protected 150×150×60 Refractor sky arena in real time to face the Celestial Seraphim — a towering Ophanim boss with 6 wings, 3 concentric rotating rings, 8 multi-hitbox weakpoint eyes, and 15 combat states.',
           highlights: [
-            'Abyssal Fallen King: 3-phase throne fight, levitation, orbiting arcane rings & FPS-aware VFX',
-            'Abyssal Samurai: petrified guardian revealing emissive golden armor & Lankai katana arts',
-            'Crimson Colossus: articulated quadrupedal boss with 5 custom attacks & guaranteed Crimson Rune',
-            'Engineered structure filtering plus experimental Tectonic & Terralith worldgen compatibility',
+            'Celestial Seraphim (32-block wingspan × 24 tall): 3 HP-gated phases, Final Light desperation (12% HP) with sanctuary sigils, and a 4-stage heavenly death cinematic',
+            'Dynamic Sky Arena (SeraphimArenaManager): teleports challengers to Y = 250, blocks building/breaking mid-fight, and cleanly tears down the arena with Slow Falling on victory',
+            'Seraphic Blade (3D golden Light Slashes + ColorLight) and Seraphic Angel Wings (custom white-and-gold Elytra with rocketless 2.35× super-boost & vertical takeoff)',
+            'Angelic Runestone (Harpy drop): permanently unlocks Holy Convergence & Spears of Light and boosts Divine Prayer damage by +25%',
+          ],
+          featuredMediaId: 'seraphim-sanctuary',
+          secondaryMediaIds: ['big-scale-magic', 'skill-hud', 'infusion-altar'],
+        },
+        {
+          id: 'grimoire-summoning',
+          index: 'II',
+          tab: 'Grimoire & Summoning',
+          title: 'Shadow Extraction, 3D Spell Grimoire & Summoner School',
+          subtitle: 'Summoning Skill (Lv. 1–99) · Animated Main-Hand Grimoire · World Danger 0–100%',
+          description:
+            'Summoning replaces Alchemy as a full level 1–99 profession: defeated mobs leave Shadow Auras for a 3-attempt server-side extraction ritual, filling your Shadow Grimoire (G) with rotatable 3D magic-circle previews. Meanwhile, the animated 3D Spell Grimoire is wielded in the main hand with mouse-wheel page turning and dual rune sockets for the Crimson and Angelic Runes.',
+          highlights: [
+            'Shadow Extraction & Shadow Grimoire (G): ranks 1–10 via duplicates, 5 shadow styles (Void, Spectral, Crimson, Galactic, Astral), Shadow Staff & aquatic moisture HUD',
+            '3D Spell Grimoire + 4th Summoner School: flip through 8 loadout pages in-hand, socket Crimson & Angelic runes, and cast Shadow Legion & Shadow Mend',
+            'World Danger (0–100%): evolving skull-to-crown HUD spawning levelled, ranked, and empowered wild mob variants with line-of-sight health bars',
+            'Rarity Loot Bags with animated crosshair burst reveals, plus a new Magic Defense armor attribute across progression',
+          ],
+          featuredMediaId: 'grimoire-summons',
+          secondaryMediaIds: ['enchant-effects', 'crafting-hud', 'big-scale-magic'],
+        },
+        {
+          id: 'abyss',
+          index: 'III',
+          tab: 'The Abyss & 3 Bosses',
+          title: 'Monumental Subterranean Endgame Beneath the Overworld',
+          subtitle: 'Y = -80 to Y = -255 · 119+ Structures · 3 Abyssal Bosses & 3 Predators',
+          description:
+            'The Abyss extends Overworld generation down to Y = -256 seamlessly without a separate dimension. It features the multi-level Abyssal Castle with magical restoration, a procedurally ruined kingdom across 7 architectural styles, Crimson Crystal Caverns (ColorLight), the illustrated Vhal’Kareth Chronicle, three underground bosses, and three Abyss predators (Crimson Mimic, The Watcher & The Burrower).',
+          highlights: [
+            'Abyssal Fallen King: 3-phase throne fight with levitation, orbiting arcane rings & FPS-aware VFX',
+            'Abyssal Samurai: awakens from a petrified stone shell revealing emissive golden armor & the Katana of the Last Oath',
+            'Crimson Colossus: articulated quadrupedal crystal boss with 5 custom attacks & guaranteed Crimson Rune',
+            'Abyss Predators: Abyssal Bow inflicting Crimson Blight, Crystal Ender Pearl instant blink & Burrower Meat for Cooking',
           ],
           featuredMediaId: 'abyssal-castle',
           secondaryMediaIds: ['abyssal-castle-in', 'abyssal-samurai', 'crimson-colossus', 'abyssal-king', 'book-page'],
         },
         {
           id: 'combat-magic',
-          index: 'II',
-          tab: 'Magic, Parry & Katana',
-          title: 'Active Combat, 35 Procedural Spells & 11-Clip Katana Rig',
-          subtitle: '3 Magic Disciplines · Shared 1st/3rd-Person Rig · 22-Tick Parry Window',
+          index: 'IV',
+          tab: '3D Magic, Parry & Katana',
+          title: 'Active Combat, 40 Procedural Spells & 11-Clip Katana Rig',
+          subtitle: '4 Magic Disciplines · Shared 1st/3rd-Person Rig · 22-Tick Parry Window',
           description:
-            'Every combat system is built for tactile feedback. Prayer’s 35 spells (Divine, Unholy, Elementalist) render purely via procedural 3D geometry with dynamic temporary world lighting. Defense introduces zero-delay shields with projectile reflection, while the Katana of the Last Oath runs a shared 11-clip animation rig with a 6-hit dash finisher.',
+            'Every combat system is built for tactile impact. All 40 Prayer & Summoner spells render purely through procedural 3D geometry with dynamic temporary world lighting. Defense introduces zero-delay shields with projectile reflection, while the Katana of the Last Oath runs an 11-clip rig with chained combos and a 6-slash dash finisher.',
           highlights: [
-            'Procedural 3D magic synchronized across client and server with camera shake & dynamic light blocks',
-            'Katana of the Last Oath: 3-hit buffered combo, relaxed guard, and Corte do Último Juramento finisher',
-            'Perfect Parry system: stuns melee foes and deflects arrows, tridents & boss fireballs back',
-            'Scaling Agility up to level 99 with Double Jump (2×) and directional Dash (2.86× burst)',
+            '40 procedural 3D spells (Divine, Unholy, Elementalist & Summoner) synchronized across client and server with camera shake & dynamic light blocks',
+            'Katana of the Last Oath: 11-clip animation rig with 3-hit buffered combo & Corte do Último Juramento (6 rapid slashes)',
+            'Perfect Parry: zero-delay 120° shield block that stuns attackers and deflects arrows, tridents & boss fireballs',
+            'Scaling Agility up to level 99 with Double Jump (2×) and directional Dash (2.86× burst with brief immunity)',
           ],
           featuredMediaId: 'big-scale-magic',
           secondaryMediaIds: ['parry-arrow', 'katana-draw', 'dash'],
         },
         {
-          id: 'minigames',
-          index: 'III',
-          tab: 'Rune Infusion & Fishing',
-          title: 'Interactive Real-Time Minigames Replacing Vanilla RNG',
-          subtitle: 'Rune Infusion · 6 Cosmetic Glint Styles · 16+ Fish Species Ecosystem',
+          id: 'crafting-minigames',
+          index: 'V',
+          tab: 'Infusion, Cooking & Altar',
+          title: 'Interactive Minigames, Frying Pan Cooking, 7 Rarities & 40 Advancements',
+          subtitle: 'Rune Infusion · Interactive Cooking · Celestial Altar · Custom Advancements Tab',
           description:
-            'Passive vanilla loops become engaging skill-driven systems. Enchanting transforms into a real-time magical stabilization minigame graded up to Perfect for bonus tiers, while Fishing tracks real fish entities with individual weight/length physics, directional line fights, and ambient ocean wildlife.',
+            'Passive vanilla loops become interactive skill gameplay: real-time Rune Infusion with 6 Glint Styles, 16+ species Fishing with live line tension, complete Frying Pan & Spatula Cooking with doneness grades and Food Pouch, 7 rarity tiers up to Transcendent at the Celestial Altar, and a dedicated 40-advancement Rune Legacy tab localized in 6 languages.',
           highlights: [
-            'Rune Infusion: apply up to 4 enchantments with mined Runes — zero XP or Lapis grind',
-            '6 Cosmetic Glint Styles (Arcane, Inferno, Frost, Storm, Divine golden wings & Shadow)',
-            '5-stage real-time Fishing with 16+ species (up to Great White & Whale Sharks) + whales & orcas',
-            'Server-side Sand Investigation with 10 ranks & 28 treasures, Vein Mining & animated Tree Feller',
+            'Rune Infusion & 6 Cosmetic Glint Styles (Arcane, Inferno, Frost, Storm, Divine golden wings & Shadow)',
+            '5-stage Fishing with 16+ species (up to Great White & Whale Sharks) + whales & orcas + Frying Pan Cooking with Perfect Flip',
+            '7 rarities up to Transcendent, Celestial Altar (Ascension, Reforge & Enhance) and hopper-automatable Ore Grinder',
+            'Dedicated 40-advancement Rune Legacy tab (9 progression branches) & dark-and-gold K HUD in 6 languages',
           ],
           featuredMediaId: 'enchant-minigame',
-          secondaryMediaIds: ['enchant-effects', 'fish-minigame'],
-        },
-        {
-          id: 'progression',
-          index: 'IV',
-          tab: '15 Skills & Transcendency',
-          title: 'Level-99 Mastery, 7 Rarities & the Celestial Altar',
-          subtitle: 'Randomized Stat Rolls · Signature Abilities · Dark & Gold HUD in 6 Languages',
-          description:
-            'Endgame dedication earns extraordinary rewards. Crafted equipment rolls across 7 rarities up to Transcendent with golden Max Roll highlights and game-changing signature abilities such as flight (Celestial Wings), wall-piercing ore vision (Oracle’s Vision), and Midas’ Touch.',
-          highlights: [
-            'Celestial Altar with server-confirmed rituals: Infusion/Reforge, Essence Salvage & Enhance',
-            'Full-screen Equipment Reveal with crafter signature, rank inscription & perk inspection',
-            'Hopper-automatable Ore Grinder that physically renders and recycles gear into base minerals',
-            'Dark-and-gold K Overview HUD & Profession Titles localized in 6 languages (EN, PT-BR, ES, FR, AR)',
-          ],
-          featuredMediaId: 'skill-hud',
-          secondaryMediaIds: ['crafting-hud', 'infusion-altar', 'transcendent-sword'],
+          secondaryMediaIds: ['fish-minigame', 'crafting-hud', 'infusion-altar', 'transcendent-sword'],
         },
       ],
       media: buildRuneLegacyMedia('en'),
@@ -1527,6 +1592,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       next: 'Next media',
       animatedBadge: 'Animated',
       screenshotBadge: 'Screenshot',
+      conceptBadge: 'Concept Art',
     },
   },
 }

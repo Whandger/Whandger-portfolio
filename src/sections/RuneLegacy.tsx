@@ -57,7 +57,10 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
 
   const filteredGallery = useMemo(() => {
     if (galleryFilter === 'all') return data.media
-    return data.media.filter((item) => item.kind === galleryFilter)
+    if (galleryFilter === 'animated') {
+      return data.media.filter((item) => item.kind === 'animated')
+    }
+    return data.media.filter((item) => item.kind !== 'animated')
   }, [data.media, galleryFilter])
 
   const visibleGallery = galleryExpanded
@@ -237,7 +240,9 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
                     {stageMedia.kind === 'animated' && <Sparkles size={11} />}
                     {stageMedia.kind === 'animated'
                       ? data.animatedBadge
-                      : data.screenshotBadge}
+                      : stageMedia.kind === 'concept'
+                        ? data.conceptBadge
+                        : data.screenshotBadge}
                   </span>
                   <img
                     key={stageMedia.id}
@@ -448,7 +453,9 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
                     {item.kind === 'animated' && <Sparkles size={11} />}
                     {item.kind === 'animated'
                       ? data.animatedBadge
-                      : data.screenshotBadge}
+                      : item.kind === 'concept'
+                        ? data.conceptBadge
+                        : data.screenshotBadge}
                   </span>
                   <img
                     src={item.src}
