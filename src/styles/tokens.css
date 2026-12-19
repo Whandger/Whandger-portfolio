@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Atelier Obsidian & Champagne Gold — Design Tokens
+   Whandger Wolffenbüttel Portfolio
+   ========================================================================== */
+
+:root {
+  /* Obsidian Surfaces (warm mineral blacks with depth) */
+  --bg-void: hsl(30, 12%, 3.2%);
+  --bg-obsidian: hsl(32, 13%, 5.5%);
+  --bg-surface: hsl(33, 14%, 8.2%);
+  --bg-surface-elevated: hsl(34, 15%, 11.2%);
+  --bg-surface-hover: hsl(35, 16%, 13.8%);
+
+  /* Metallic Gold Palette (HSL-harmonized champagne -> antique bronze) */
+  --gold-champagne: hsl(43, 66%, 80%);
+  --gold-bright: hsl(42, 58%, 67%);
+  --gold-primary: hsl(39, 51%, 56%);
+  --gold-antique: hsl(36, 47%, 42%);
+  --gold-bronze: hsl(34, 40%, 26%);
+  --gold-deep: hsl(33, 38%, 16%);
+
+  /* Gold Hairlines & Ambient Glows */
+  --line-subtle: hsla(39, 48%, 62%, 0.14);
+  --line-medium: hsla(40, 54%, 66%, 0.28);
+  --line-strong: hsla(42, 62%, 72%, 0.52);
+  --glow-gold-soft: hsla(40, 56%, 58%, 0.09);
+  --glow-gold-medium: hsla(41, 60%, 62%, 0.17);
+  --glow-crimson-subtle: hsla(352, 58%, 42%, 0.14);
+
+  /* Editorial Ink Hierarchy (warm paper ivory, never harsh #fff) */
+  --ink-primary: hsl(38, 30%, 93%);
+  --ink-secondary: hsl(36, 14%, 72%);
+  --ink-muted: hsl(35, 10%, 52%);
+  --ink-on-gold: hsl(30, 18%, 6%);
+
+  /* Metallic Gradients (for surfaces, hairlines, and buttons — never headline text) */
+  --grad-gold-foil: linear-gradient(
+    130deg,
+    hsl(44, 68%, 83%) 0%,
+    hsl(40, 54%, 58%) 48%,
+    hsl(35, 48%, 41%) 100%
+  );
+  --grad-gold-line: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsla(41, 58%, 66%, 0.55) 50%,
+    transparent 100%
+  );
+  --grad-card-depth: linear-gradient(
+    165deg,
+    hsla(38, 28%, 15%, 0.52) 0%,
+    hsla(32, 16%, 7%, 0.92) 55%,
+    hsla(30, 14%, 5%, 0.98) 100%
+  );
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.82rem + 0.14vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.04rem);
+  --text-lg: clamp(1.1rem, 1.04rem + 0.3vw, 1.26rem);
+  --text-xl: clamp(1.38rem, 1.24rem + 0.65vw, 1.75rem);
+  --text-2xl: clamp(1.95rem, 1.6rem + 1.55vw, 2.85rem);
+  --text-3xl: clamp(2.35rem, 1.8rem + 2.45vw, 3.85rem);
+  --text-hero: clamp(2.55rem, 1.88rem + 2.85vw, 4.45rem);
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --gutter: clamp(1.15rem, 3.6vw, 2.75rem);
+  --section-pad: clamp(4.75rem, 8.5vw, 8.25rem);
+  --header-height: 74px;
+
+  /* Radii (crisp architectural bevels) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Shadows */
+  --shadow-card: 0 22px 54px -26px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 hsla(43, 60%, 80%, 0.08);
+  --shadow-elevated: 0 32px 76px -28px rgba(0, 0, 0, 0.9),
+    0 0 0 1px hsla(40, 54%, 64%, 0.18);
+  --shadow-gold-btn: 0 14px 36px -12px hsla(39, 64%, 52%, 0.42),
+    inset 0 1px 0 hsla(48, 86%, 92%, 0.62);
+
+  /* Motion Choreography */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 780ms;
+}
