@@ -167,6 +167,8 @@ export interface PortfolioContent {
     filterAll: string
     filterAnimated: string
     filterScreens: string
+    showAllGallery: string
+    showLessGallery: string
     openFullscreen: string
     animatedBadge: string
     screenshotBadge: string
@@ -583,6 +585,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       filterAll: 'Tudo',
       filterAnimated: 'Animações (GIF/WebP)',
       filterScreens: 'Screenshots',
+      showAllGallery: 'Ver toda a galeria',
+      showLessGallery: 'Recolher galeria',
       openFullscreen: 'Ampliar em tela cheia',
       animatedBadge: 'Animação',
       screenshotBadge: 'Screenshot',
@@ -1128,6 +1132,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       filterAll: 'All Media',
       filterAnimated: 'Animations (GIF/WebP)',
       filterScreens: 'Screenshots',
+      showAllGallery: 'View full gallery',
+      showLessGallery: 'Show fewer items',
       openFullscreen: 'Inspect fullscreen',
       animatedBadge: 'Animated',
       screenshotBadge: 'Screenshot',

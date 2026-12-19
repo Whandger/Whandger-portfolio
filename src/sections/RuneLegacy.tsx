@@ -1,5 +1,7 @@
 import {
   ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
   Code2,
   ExternalLink,
   Maximize2,
@@ -21,12 +23,15 @@ interface RuneLegacyProps {
 
 type MediaFilter = 'all' | 'animated' | 'screenshot'
 
+const INITIAL_GALLERY_COUNT = 6
+
 export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
   const [chapterId, setChapterId] = useState(data.chapters[0].id)
   const [activeStageMediaId, setActiveStageMediaId] = useState<string | null>(
     null,
   )
   const [galleryFilter, setGalleryFilter] = useState<MediaFilter>('all')
+  const [galleryExpanded, setGalleryExpanded] = useState(false)
 
   const mediaById = useMemo(() => {
     const map = new Map<string, LightboxItem>()
@@ -54,6 +59,10 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
     if (galleryFilter === 'all') return data.media
     return data.media.filter((item) => item.kind === galleryFilter)
   }, [data.media, galleryFilter])
+
+  const visibleGallery = galleryExpanded
+    ? filteredGallery
+    : filteredGallery.slice(0, INITIAL_GALLERY_COUNT)
 
   const openFullGalleryAt = (mediaId: string) => {
     const idx = data.media.findIndex((m) => m.id === mediaId)
@@ -371,7 +380,7 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
         </Reveal>
 
         {/* Full Interactive Media Gallery (GIFs/Animated WebPs + Screenshots) */}
-        <Reveal delay={140}>
+        <Reveal>
           <div className="rune-gallery-header">
             <div>
               <h3
@@ -404,7 +413,10 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
                   key={f.id}
                   id={`rune-gallery-filter-${f.id}`}
                   type="button"
-                  onClick={() => setGalleryFilter(f.id)}
+                  onClick={() => {
+                    setGalleryFilter(f.id)
+                    setGalleryExpanded(false)
+                  }}
                   className={`filter-pill ${galleryFilter === f.id ? 'is-active' : ''}`}
                 >
                   {f.label}
@@ -412,13 +424,15 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
               ))}
             </div>
           </div>
+        </Reveal>
 
-          <div className="rune-gallery-grid">
-            {filteredGallery.map((item) => (
+        <div className="rune-gallery-grid">
+          {visibleGallery.map((item, idx) => (
+            <Reveal key={item.id} delay={(idx % 3) * 55}>
               <button
-                key={item.id}
                 type="button"
                 className="rune-media-card"
+                style={{ width: '100%', height: '100%' }}
                 onClick={() => {
                   const indexInFiltered = filteredGallery.findIndex(
                     (g) => g.id === item.id,
@@ -477,9 +491,38 @@ export function RuneLegacy({ data, onOpenMedia }: RuneLegacyProps) {
                   </span>
                 </div>
               </button>
-            ))}
+            </Reveal>
+          ))}
+        </div>
+
+        {filteredGallery.length > INITIAL_GALLERY_COUNT && (
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              marginTop: '1.65rem',
+            }}
+          >
+            <button
+              id="rune-gallery-toggle-btn"
+              type="button"
+              onClick={() => setGalleryExpanded((prev) => !prev)}
+              className="btn-outline-gold"
+            >
+              {galleryExpanded ? (
+                <>
+                  {data.showLessGallery}
+                  <ChevronUp size={16} />
+                </>
+              ) : (
+                <>
+                  {data.showAllGallery} ({filteredGallery.length})
+                  <ChevronDown size={16} />
+                </>
+              )}
+            </button>
           </div>
-        </Reveal>
+        )}
       </div>
     </section>
   )

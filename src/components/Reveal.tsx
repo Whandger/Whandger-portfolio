@@ -32,20 +32,40 @@ export function Reveal({
     const el = ref.current
     if (!el) return
 
+    let revealed = false
+    const revealNow = () => {
+      if (revealed) return
+      revealed = true
+      setVisible(true)
+      observer.disconnect()
+      window.removeEventListener('scroll', checkViewport)
+    }
+
+    const checkViewport = () => {
+      const rect = el.getBoundingClientRect()
+      if (rect.top <= window.innerHeight + 24 && rect.bottom >= -24) {
+        revealNow()
+      }
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true)
-            observer.unobserve(entry.target)
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+            revealNow()
+            break
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+      { threshold: 0, rootMargin: '0px 0px -16px 0px' },
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+    window.addEventListener('scroll', checkViewport, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', checkViewport)
+    }
   }, [])
 
   return (
