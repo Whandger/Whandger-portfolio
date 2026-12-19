@@ -487,7 +487,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       portraitRole: 'Whandger Wolffenbüttel',
       portraitMeta: 'Full Stack · AI Workflows · Java & React',
       metrics: [
-        { value: '10/10', label: 'Nota Máxima · PUC-Rio Front-End Avançado' },
+        { value: '10/10', label: 'Nota Máxima · PUC-Rio Front-End & Back-End Avançados' },
         { value: '688+', label: 'Downloads · Rune Legacy no CurseForge' },
         { value: '4 Regiões', label: 'Plataforma global na AutoU (NA · SA · IAP · MEA)' },
       ],
@@ -911,7 +911,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           role: 'Pós-graduação Lato Sensu em Desenvolvimento Full Stack',
           detail:
             'Arquitetura web moderna, APIs REST, bancos relacionais, cloud e engenharia de software aplicada.',
-          highlight: 'Nota 10/10 em Front-End Avançado',
+          highlight: 'Nota 10/10 em Front-End e Back-End Avançados',
         },
         {
           period: '2021 — 2024',
@@ -1053,7 +1053,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       portraitRole: 'Whandger Wolffenbüttel',
       portraitMeta: 'Full Stack · AI Workflows · Java & React',
       metrics: [
-        { value: '10/10', label: 'Top Score · PUC-Rio Advanced Front-End' },
+        { value: '10/10', label: 'Top Score · PUC-Rio Advanced Front-End & Back-End' },
         { value: '688+', label: 'Downloads · Rune Legacy on CurseForge' },
         { value: '4 Regions', label: 'Global platform at AutoU (NA · SA · IAP · MEA)' },
       ],
@@ -1477,7 +1477,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           role: 'Postgraduate Degree in Full Stack Development',
           detail:
             'Modern web architecture, REST APIs, relational databases, cloud infrastructure, and applied software engineering.',
-          highlight: '10/10 in Advanced Front-End',
+          highlight: '10/10 in Advanced Front-End & Back-End',
         },
         {
           period: '2021 — 2024',
