@@ -161,16 +161,18 @@ export function Projects({ data }: ProjectsProps) {
                         {data.liveCta}
                       </a>
                     )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-action-link"
-                    >
-                      <Code2 size={14} />
-                      {data.codeCta}
-                      <ArrowUpRight size={14} />
-                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-action-link"
+                      >
+                        <Code2 size={14} />
+                        {data.codeCta}
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
                     {project.secondaryRepoUrl && (
                       <a
                         href={project.secondaryRepoUrl}
@@ -182,6 +184,36 @@ export function Projects({ data }: ProjectsProps) {
                         {project.secondaryRepoLabel ?? 'Backend'}
                         <ArrowUpRight size={14} />
                       </a>
+                    )}
+                    {project.statusNote && (
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.45rem',
+                          minHeight: 40,
+                          padding: '0.45rem 0.9rem',
+                          borderRadius: 'var(--radius-xs)',
+                          border: '1px solid var(--line-medium)',
+                          background: 'hsla(40, 48%, 52%, 0.1)',
+                          color: 'var(--gold-champagne)',
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.74rem',
+                          letterSpacing: '0.04em',
+                        }}
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            width: 6,
+                            height: 6,
+                            borderRadius: '50%',
+                            background: 'var(--gold-bright)',
+                            boxShadow: '0 0 8px hsla(42, 72%, 66%, 0.75)',
+                          }}
+                        />
+                        {project.statusNote}
+                      </span>
                     )}
                   </div>
                 </div>

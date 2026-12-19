@@ -18,6 +18,7 @@ import transcendentSwordImg from '../assets/media/rune-legacy/transcendent-sword
 
 // Bespoke editorial project covers
 import aiAgentsGoldImg from '../assets/media/projects/ai-agents-gold.webp'
+import arcanaGoldImg from '../assets/media/projects/arcana-gold.webp'
 import easyGymGoldImg from '../assets/media/projects/easygym-gold.webp'
 import emailAiGoldImg from '../assets/media/projects/email-ai-gold.webp'
 import fxStudioGoldImg from '../assets/media/projects/fx-studio-gold.webp'
@@ -77,10 +78,11 @@ export interface FeaturedProject {
   highlights: string[]
   stack: string[]
   image: string
-  githubUrl: string
+  githubUrl?: string
   secondaryRepoUrl?: string
   secondaryRepoLabel?: string
   liveUrl?: string
+  statusNote?: string
   spanWide?: boolean
 }
 
@@ -497,6 +499,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         'Python · FastAPI · Flask',
         'PostgreSQL · MySQL · AWS S3',
         'Java 21 · Fabric Modding · JavaFX 3D',
+        'Rust · Bevy ECS (Arcana)',
         'Orquestração LLM · Automação',
         'Landing Pages & Produtos Sob Medida',
         'Internacionalização (i18n) & Clean Code',
@@ -577,8 +580,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             'Ferramentas desktop especializadas com JavaFX, compilação dinâmica e viewports 3D',
             'Protótipos interativos de jogos, minigames em tempo real e animações customizadas',
           ],
-          stack: ['Java 21', 'Fabric API', 'JavaFX 3D', 'JOML', 'Procedural Generation'],
-          proofLabel: 'Comprovado em: Rune Legacy (688+ downloads) · Minecraft FX Studio',
+          stack: ['Java 21', 'Rust', 'Bevy (ECS)', 'Fabric API', 'JavaFX 3D', 'JOML'],
+          proofLabel: 'Comprovado em: Rune Legacy (688+ downloads) · Minecraft FX Studio · Arcana (em desenvolvimento)',
         },
         {
           id: 'client-web',
@@ -740,7 +743,6 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           categoryLabel: 'Full Stack · IA',
           year: '2026',
           badge: 'Nota 10/10 · PUC-Rio',
-          spanWide: true,
           summary:
             'Aplicação completa para gestão e análise de treinos desenvolvida na pós-graduação da PUC-Rio. Integra front-end em React + TypeScript + Vite a uma API FastAPI com JWT, SQLAlchemy e geração de dicas personalizadas via Groq LLM.',
           highlights: [
@@ -762,7 +764,6 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           categoryLabel: 'Desktop 3D · Java',
           year: '2026',
           badge: 'Compilador em Memória',
-          spanWide: true,
           summary:
             'Aplicação desktop independente em Java 21, JavaFX e JOML criada para editar, compilar em memória, executar e pré-visualizar efeitos visuais 3D (partículas, magias, explosões e geometrias) em tempo real — sem precisar abrir o Minecraft.',
           highlights: [
@@ -773,6 +774,24 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           stack: ['Java 21', 'JavaFX 3D', 'JOML', 'In-Memory Compiler', 'Real-Time Timeline'],
           image: fxStudioGoldImg,
           githubUrl: 'https://github.com/Whandger/fx-studio',
+        },
+        {
+          id: 'arcana',
+          title: 'Arcana — Jogo Autoral em Rust & Bevy',
+          category: 'games',
+          categoryLabel: 'Game Dev · Rust & Bevy',
+          year: 'Em andamento',
+          badge: 'Em Desenvolvimento Inicial',
+          summary:
+            'Projeto autoral de longo prazo de um jogo próprio construído do zero em Rust com a engine Bevy. Ainda em estágio inicial de fundação arquitetural e prototipação — um investimento pessoal de médio/longo prazo voltado à performance nativa e sistemas profundos.',
+          highlights: [
+            'Arquitetura orientada a dados em ECS (Entity Component System) com Bevy para máxima escalabilidade de sistemas',
+            'Segurança de memória e performance nativa em Rust, pensando em simulação, combate e mundo desde a base',
+            'Projeto autoral em evolução contínua — previsão de maturação longa antes de uma primeira publicação pública',
+          ],
+          stack: ['Rust', 'Bevy Engine', 'ECS Architecture', 'Game Systems', 'Native Performance'],
+          image: arcanaGoldImg,
+          statusNote: 'Desenvolvimento inicial · Lançamento futuro',
         },
         {
           id: 'email-analyzer',
@@ -950,7 +969,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           label: 'Sistemas, Games & 3D',
-          items: ['Java 21', 'Minecraft Fabric API', 'JavaFX 3D', 'JOML', 'VFX Procedurais', 'Git Flow', 'Jest', 'Scrum'],
+          items: ['Java 21', 'Rust', 'Bevy (ECS)', 'Minecraft Fabric API', 'JavaFX 3D', 'JOML', 'VFX Procedurais', 'Git Flow', 'Jest', 'Scrum'],
         },
       ],
       quote: {
@@ -1063,6 +1082,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         'Python · FastAPI · Flask',
         'PostgreSQL · MySQL · AWS S3',
         'Java 21 · Fabric Modding · JavaFX 3D',
+        'Rust · Bevy ECS (Arcana)',
         'LLM Integration & Automation',
         'Bespoke Client Websites & Products',
         'Internationalization (i18n) & Clean Code',
@@ -1143,8 +1163,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
             'Specialized desktop tools with JavaFX, live compilation, and interactive 3D viewports',
             'Interactive gameplay prototypes, real-time minigames, and custom skeletal animations',
           ],
-          stack: ['Java 21', 'Fabric API', 'JavaFX 3D', 'JOML', 'Procedural Generation'],
-          proofLabel: 'Proven in: Rune Legacy (688+ downloads) · Minecraft FX Studio',
+          stack: ['Java 21', 'Rust', 'Bevy (ECS)', 'Fabric API', 'JavaFX 3D', 'JOML'],
+          proofLabel: 'Proven in: Rune Legacy (688+ downloads) · Minecraft FX Studio · Arcana (in development)',
         },
         {
           id: 'client-web',
@@ -1306,7 +1326,6 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           categoryLabel: 'Full Stack · AI',
           year: '2026',
           badge: '10/10 · PUC-Rio',
-          spanWide: true,
           summary:
             'Full-stack workout tracking and analytics platform built for the PUC-Rio Postgraduate program. Connects a React + TypeScript + Vite interface to a FastAPI backend with JWT auth, SQLAlchemy, and personalized AI workout guidance via Groq LLM.',
           highlights: [
@@ -1328,7 +1347,6 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           categoryLabel: '3D Desktop · Java',
           year: '2026',
           badge: 'In-Memory Compiler',
-          spanWide: true,
           summary:
             'Standalone Java 21, JavaFX, and JOML desktop workspace for editing, compiling in memory, executing, and previewing 3D Minecraft visual effects (particles, spells, explosions, custom meshes) in real time without launching the game.',
           highlights: [
@@ -1339,6 +1357,24 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           stack: ['Java 21', 'JavaFX 3D', 'JOML', 'In-Memory Compiler', 'Real-Time Timeline'],
           image: fxStudioGoldImg,
           githubUrl: 'https://github.com/Whandger/fx-studio',
+        },
+        {
+          id: 'arcana',
+          title: 'Arcana — Original Rust & Bevy Game',
+          category: 'games',
+          categoryLabel: 'Game Dev · Rust & Bevy',
+          year: 'In Progress',
+          badge: 'Early Development',
+          summary:
+            'An ambitious long-term original game built from scratch in Rust with the Bevy engine. Currently in early architectural and prototyping stages — a personal multi-year endeavor focused on native performance and deep gameplay systems.',
+          highlights: [
+            'Data-oriented ECS (Entity Component System) architecture in Bevy engineered for scalable game systems',
+            'Memory safety and native performance in Rust, building world simulation and mechanics from first principles',
+            'Long-term independent game project in active early development ahead of a future public release',
+          ],
+          stack: ['Rust', 'Bevy Engine', 'ECS Architecture', 'Game Systems', 'Native Performance'],
+          image: arcanaGoldImg,
+          statusNote: 'Early development · Future release',
         },
         {
           id: 'email-analyzer',
@@ -1516,7 +1552,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           label: 'Systems, Games & 3D',
-          items: ['Java 21', 'Minecraft Fabric API', 'JavaFX 3D', 'JOML', 'Procedural VFX', 'Git Flow', 'Jest', 'Scrum'],
+          items: ['Java 21', 'Rust', 'Bevy (ECS)', 'Minecraft Fabric API', 'JavaFX 3D', 'JOML', 'Procedural VFX', 'Git Flow', 'Jest', 'Scrum'],
         },
       ],
       quote: {
